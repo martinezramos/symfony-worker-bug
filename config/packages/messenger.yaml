@@ -1,0 +1,23 @@
+framework:
+    messenger:
+        # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
+        # failure_transport: failed
+
+        transports:
+            # https://symfony.com/doc/current/messenger.html#transport-configuration
+            async:
+                dsn: "amqp://guest:guest@rabbitmq:5672/%%2f/high?exchange[name]=shared_exchange&exchange[type]=fanout"
+                retry_strategy:
+                    max_retries: 3
+                    delay: 1000
+                    multiplier: 2
+                    max_delay: 10000
+            #this transport will not be used, it's just to test that retries are not sent here
+            retries_should_not_arrive_here:
+                dsn: "amqp://guest:guest@rabbitmq:5672/%%2f/this_queue_should_not_receive_retries?exchange[name]=shared_exchange&exchange[type]=fanout"
+            # failed: 'doctrine://default?queue_name=failed'
+            # sync: 'sync://'
+
+        routing:
+            # Route your messages to the transports
+            'App\Message\SimpleMessage': async
