@@ -89,7 +89,7 @@ class DebugSerializer implements SerializerInterface
         $logMessage = '';
         if ($retryCount > 0) {
             if ($operation === 'ENCODE') {
-                $logMessage = "⚠️ RETRY #{$retryCount} - REPUBLISHING to exchange (this causes fanout propagation)";
+                $logMessage = "⚠️ RETRY #{$retryCount} - REPUBLISHING to exchange (Symfony 6+ uses default exchange for DLX to avoid fanout propagation)";
             } else {
                 $logMessage = "⚠️ RETRY #{$retryCount} - RECEIVED from queue";
             }
